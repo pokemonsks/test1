@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小學一年級數學工作紙</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', '微軟正黑體', Arial, sans-serif;
+      background: #fff9f0;
+      color: #333;
+      padding: 20px;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      border: 3px solid #f4a261;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 3px dashed #f4a261;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: #e76f51;
+      margin-bottom: 8px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      color: #888;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .info-row span {
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 2px;
+      min-width: 120px;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      background: #f4a261;
+      border-radius: 8px;
+      padding: 6px 14px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    /* Part A - Fill in the blank (addition/subtraction) */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .problem {
+      display: flex;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #264653;
+      gap: 6px;
+      padding: 10px;
+      background: #fef9f0;
+      border: 2px solid #f4d03f;
+      border-radius: 10px;
+    }
+
+    .problem .answer-box {
+      display: inline-block;
+      width: 44px;
+      height: 36px;
+      border-bottom: 3px solid #e76f51;
+      text-align: center;
+    }
+
+    /* Part B - Count and write */
+    .count-section {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .count-item {
+      text-align: center;
+      background: #eaf4fb;
+      border: 2px solid #74b9e8;
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+
+    .count-item .icons {
+      font-size: 26px;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      letter-spacing: 4px;
+      word-break: break-word;
+    }
+
+    .count-item .answer-line {
+      display: inline-block;
+      width: 60px;
+      border-bottom: 2px solid #2980b9;
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* Part C - Compare (>, <, =) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .compare-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #264653;
+      gap: 8px;
+      padding: 10px;
+      background: #f0fff4;
+      border: 2px solid #6fcf97;
+      border-radius: 10px;
+    }
+
+    .compare-item .symbol-box {
+      display: inline-block;
+      width: 36px;
+      height: 32px;
+      border-bottom: 3px solid #27ae60;
+    }
+
+    /* Part D - Word problems */
+    .word-problem {
+      background: #fdf0ff;
+      border: 2px solid #c39bd3;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .word-problem p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.8;
+    }
+
+    .word-problem .answer-area {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #777;
+    }
+
+    .word-problem .answer-area .line {
+      display: inline-block;
+      width: 200px;
+      border-bottom: 2px solid #9b59b6;
+      margin-left: 6px;
+    }
+
+    /* Part E - Number ordering */
+    .number-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #264653;
+      background: #fff3e0;
+      border: 2px solid #f39c12;
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .number-row .num-box {
+      width: 42px;
+      height: 38px;
+      border: 2px solid #e67e22;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+
+    .number-row .blank-box {
+      width: 42px;
+      height: 38px;
+      border-bottom: 3px solid #e67e22;
+    }
+
+    .arrow { font-size: 18px; color: #e67e22; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #bbb;
+      padding-top: 12px;
+      border-top: 2px dashed #f4a261;
+    }
+
+    .star { color: #f1c40f; font-size: 20px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>&#127775; 小學一年級數學工作紙 &#127775;</h1>
+    <div class="subtitle">加法 &#x2022; 減法 &#x2022; 數數 &#x2022; 比大小 &#x2022; 應用題</div>
+    <div class="info-row">
+      <div>姓名：<span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+      <div>日期：<span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+      <div>分數：<span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+    </div>
+  </div>
+
+  <!-- Part A: Addition -->
+  <div class="section">
+    <div class="section-title">&#10133; 甲部：加法計算（每題 2 分）</div>
+    <div class="problems-grid">
+      <div class="problem">3 + 4 = <span class="answer-box"></span></div>
+      <div class="problem">6 + 2 = <span class="answer-box"></span></div>
+      <div class="problem">5 + 5 = <span class="answer-box"></span></div>
+      <div class="problem">7 + 3 = <span class="answer-box"></span></div>
+      <div class="problem">8 + 1 = <span class="answer-box"></span></div>
+      <div class="problem">4 + 6 = <span class="answer-box"></span></div>
+      <div class="problem">9 + 2 = <span class="answer-box"></span></div>
+      <div class="problem">6 + 5 = <span class="answer-box"></span></div>
+      <div class="problem">7 + 7 = <span class="answer-box"></span></div>
+    </div>
+  </div>
+
+  <!-- Part B: Subtraction -->
+  <div class="section">
+    <div class="section-title">&#10134; 乙部：減法計算（每題 2 分）</div>
+    <div class="problems-grid">
+      <div class="problem">9 − 3 = <span class="answer-box"></span></div>
+      <div class="problem">8 − 5 = <span class="answer-box"></span></div>
+      <div class="problem">10 − 4 = <span class="answer-box"></span></div>
+      <div class="problem">12 − 6 = <span class="answer-box"></span></div>
+      <div class="problem">15 − 7 = <span class="answer-box"></span></div>
+      <div class="problem">11 − 3 = <span class="answer-box"></span></div>
+      <div class="problem">14 − 9 = <span class="answer-box"></span></div>
+      <div class="problem">16 − 8 = <span class="answer-box"></span></div>
+      <div class="problem">20 − 5 = <span class="answer-box"></span></div>
+    </div>
+  </div>
+
+  <!-- Part C: Count and write -->
+  <div class="section">
+    <div class="section-title">&#127381; 丙部：數一數，填上數字（每題 2 分）</div>
+    <div class="count-section">
+      <div class="count-item">
+        <div class="icons">&#127822;&#127822;&#127822;&#127822;&#127822;</div>
+        <div>共 <span class="answer-line"></span> 個</div>
+      </div>
+      <div class="count-item">
+        <div class="icons">&#11088;&#11088;&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+        <div>共 <span class="answer-line"></span> 個</div>
+      </div>
+      <div class="count-item">
+        <div class="icons">&#127826;&#127826;&#127826;</div>
+        <div>共 <span class="answer-line"></span> 個</div>
+      </div>
+      <div class="count-item">
+        <div class="icons">&#127757;&#127757;&#127757;&#127757;&#127757;&#127757;&#127757;&#127757;&#127757;</div>
+        <div>共 <span class="answer-line"></span> 個</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Part D: Compare -->
+  <div class="section">
+    <div class="section-title">&#9878; 丁部：填入「&gt;」「&lt;」或「＝」（每題 2 分）</div>
+    <div class="compare-grid">
+      <div class="compare-item">8 <span class="symbol-box"></span> 5</div>
+      <div class="compare-item">3 <span class="symbol-box"></span> 9</div>
+      <div class="compare-item">7 <span class="symbol-box"></span> 7</div>
+      <div class="compare-item">12 <span class="symbol-box"></span> 15</div>
+      <div class="compare-item">20 <span class="symbol-box"></span> 10</div>
+      <div class="compare-item">6+4 <span class="symbol-box"></span> 11</div>
+    </div>
+  </div>
+
+  <!-- Part E: Number ordering -->
+  <div class="section">
+    <div class="section-title">&#128200; 戊部：由小到大排列，填入空格（每題 4 分）</div>
+
+    <div class="number-row">
+      <span>數字：</span>
+      <div class="num-box">7</div>
+      <div class="num-box">2</div>
+      <div class="num-box">9</div>
+      <div class="num-box">4</div>
+      <div class="num-box">6</div>
+      <span class="arrow">&#8594;</span>
+      <div class="blank-box"></div>
+      <div class="blank-box"></div>
+      <div class="blank-box"></div>
+      <div class="blank-box"></div>
+      <div class="blank-box"></div>
+    </div>
+
+    <div class="number-row">
+      <span>數字：</span>
+      <div class="num-box">15</div>
+      <div class="num-box">3</div>
+      <div class="num-box">11</div>
+      <div class="num-box">8</div>
+      <div class="num-box">20</div>
+      <span class="arrow">&#8594;</span>
+      <div class="blank-box"></div>
+      <div class="blank-box"></div>
+      <div class="blank-box"></div>
+      <div class="blank-box"></div>
+      <div class="blank-box"></div>
+    </div>
+  </div>
+
+  <!-- Part F: Word problems -->
+  <div class="section">
+    <div class="section-title">&#128221; 己部：應用題（每題 5 分）</div>
+
+    <div class="word-problem">
+      <p>&#49;&#46; 小明有 <strong>8</strong> 粒糖果，媽媽再給他 <strong>5</strong> 粒。<br>
+      小明現在共有多少粒糖果？</p>
+      <div class="answer-area">
+        算式：<span class="line"></span><br>
+        答案：共 <span class="line" style="width:100px"></span> 粒糖果。
+      </div>
+    </div>
+
+    <div class="word-problem">
+      <p>&#50;&#46; 班上有 <strong>15</strong> 名同學，其中 <strong>6</strong> 名同學去了圖書館。<br>
+      留在班上的同學有多少名？</p>
+      <div class="answer-area">
+        算式：<span class="line"></span><br>
+        答案：留在班上有 <span class="line" style="width:80px"></span> 名同學。
+      </div>
+    </div>
+
+    <div class="word-problem">
+      <p>&#51;&#46; 花園裡有 <strong>7</strong> 朵紅花和 <strong>9</strong> 朵黃花。<br>
+      花園裡一共有多少朵花？</p>
+      <div class="answer-area">
+        算式：<span class="line"></span><br>
+        答案：共有 <span class="line" style="width:80px"></span> 朵花。
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="star">&#11088;</span>
+    做得好！繼續努力！
+    <span class="star">&#11088;</span>
+    &nbsp;&nbsp;|&nbsp;&nbsp;滿分：100 分
+  </div>
+
+</div>
+</body>
+</html>
